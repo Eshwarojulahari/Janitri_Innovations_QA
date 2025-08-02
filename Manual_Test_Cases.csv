@@ -1,0 +1,168 @@
+Test Case ID,Test Case Title,Test Category,Priority,Precondition,Test Steps,Test Data,Expected Result,Actual Result,Status,Notes
+TC001,Login with Valid Credentials,Functional,High,User has valid account,"1. Navigate to https://dev-dash.janitri.in
+2. Enter valid User ID
+3. Enter valid Password
+4. Click Login button","Valid User ID: test@janitri.com
+Valid Password: Test@123",User should be successfully logged in and redirected to dashboard,,
+TC002,Login with Invalid User ID,Functional,High,User is on login page,"1. Navigate to login page
+2. Enter invalid User ID
+3. Enter any password
+4. Click Login button","Invalid User ID: invalid@test.com
+Password: Test@123",Error message should be displayed indicating invalid credentials,,
+TC003,Login with Invalid Password,Functional,High,User is on login page,"1. Navigate to login page
+2. Enter valid User ID
+3. Enter invalid password
+4. Click Login button","User ID: test@janitri.com
+Invalid Password: wrongpass",Error message should be displayed indicating invalid credentials,,
+TC004,Login with Empty User ID,Functional,High,User is on login page,"1. Navigate to login page
+2. Leave User ID field empty
+3. Enter password
+4. Click Login button","User ID: (empty)
+Password: Test@123",Error message should be displayed indicating User ID is required,,
+TC005,Login with Empty Password,Functional,High,User is on login page,"1. Navigate to login page
+2. Enter User ID
+3. Leave password field empty
+4. Click Login button","User ID: test@janitri.com
+Password: (empty)",Error message should be displayed indicating password is required,,
+TC006,Login with Both Fields Empty,Functional,High,User is on login page,"1. Navigate to login page
+2. Leave User ID field empty
+3. Leave password field empty
+4. Click Login button","User ID: (empty)
+Password: (empty)",Login button should be disabled or error message should be displayed,,
+TC007,Login Button State - Empty Fields,UI,Medium,User is on login page,"1. Navigate to login page
+2. Ensure both fields are empty
+3. Observe login button state",,Login button should be disabled,,
+TC008,Login Button State - Partial Fields,UI,Medium,User is on login page,"1. Navigate to login page
+2. Enter only User ID
+3. Observe login button state","User ID: test@janitri.com
+Password: (empty)",Login button should be disabled,,
+TC009,Login Button State - Both Fields Filled,UI,Medium,User is on login page,"1. Navigate to login page
+2. Enter both User ID and Password
+3. Observe login button state","User ID: test@janitri.com
+Password: Test@123",Login button should be enabled,,
+TC010,Password Field Masking,UI,Medium,User is on login page,"1. Navigate to login page
+2. Enter password in password field
+3. Observe password visibility","Password: Test@123",Password should be masked (displayed as dots/asterisks),,
+TC011,Password Visibility Toggle - Show,UI,Medium,User is on login page,"1. Navigate to login page
+2. Enter password
+3. Click eye icon to show password","Password: Test@123",Password should become visible (unmasked),,
+TC012,Password Visibility Toggle - Hide,UI,Medium,User is on login page,"1. Navigate to login page
+2. Enter password
+3. Click eye icon to show password
+4. Click eye icon again to hide password","Password: Test@123",Password should become masked again,,
+TC013,Page Title Display,UI,Low,User is on login page,"1. Navigate to login page
+2. Observe page title",,Page title should be displayed correctly,,
+TC014,Login Form Display,UI,Low,User is on login page,"1. Navigate to login page
+2. Observe login form",,Login form should be displayed with all elements,,
+TC015,User ID Field Presence,UI,Low,User is on login page,"1. Navigate to login page
+2. Look for User ID input field",,User ID input field should be present and visible,,
+TC016,Password Field Presence,UI,Low,User is on login page,"1. Navigate to login page
+2. Look for Password input field",,Password input field should be present and visible,,
+TC017,Login Button Presence,UI,Low,User is on login page,"1. Navigate to login page
+2. Look for Login button",,Login button should be present and visible,,
+TC018,Password Toggle Icon Presence,UI,Low,User is on login page,"1. Navigate to login page
+2. Look for password visibility toggle icon",,Password toggle icon should be present and visible,,
+TC019,User ID Field Placeholder,UI,Low,User is on login page,"1. Navigate to login page
+2. Check User ID field placeholder text",,User ID field should have appropriate placeholder text,,
+TC020,Password Field Placeholder,UI,Low,User is on login page,"1. Navigate to login page
+2. Check Password field placeholder text",,Password field should have appropriate placeholder text,,
+TC021,Login with Special Characters in User ID,Boundary,Medium,User is on login page,"1. Navigate to login page
+2. Enter User ID with special characters
+3. Enter password
+4. Click Login button","User ID: test@#$%^&*().com
+Password: Test@123",Appropriate error message should be displayed,,
+TC022,Login with Special Characters in Password,Boundary,Medium,User is on login page,"1. Navigate to login page
+2. Enter User ID
+3. Enter password with special characters
+4. Click Login button","User ID: test@janitri.com
+Password: Test@#$%^&*()",Password should be accepted and masked properly,,
+TC023,Login with Very Long User ID,Boundary,Medium,User is on login page,"1. Navigate to login page
+2. Enter very long User ID (100+ characters)
+3. Enter password
+4. Click Login button","User ID: verylongemailaddress@verylongdomainname.com
+Password: Test@123",System should handle long input appropriately,,
+TC024,Login with Very Long Password,Boundary,Medium,User is on login page,"1. Navigate to login page
+2. Enter User ID
+3. Enter very long password (100+ characters)
+4. Click Login button","User ID: test@janitri.com
+Password: VeryLongPasswordWithManyCharacters123!@#$%^&*()",System should handle long password appropriately,,
+TC025,Login with SQL Injection Attempt,Security,High,User is on login page,"1. Navigate to login page
+2. Enter SQL injection in User ID field
+3. Enter any password
+4. Click Login button","User ID: ' OR '1'='1
+Password: Test@123",System should prevent SQL injection and show appropriate error,,
+TC026,Login with XSS Attempt,Security,High,User is on login page,"1. Navigate to login page
+2. Enter XSS script in User ID field
+3. Enter any password
+4. Click Login button","User ID: <script>alert('XSS')</script>
+Password: Test@123",System should prevent XSS and show appropriate error,,
+TC027,Password Field Type Attribute,Security,Medium,User is on login page,"1. Navigate to login page
+2. Inspect password field
+3. Check type attribute",,Password field should have type='password',,
+TC028,Password Field Autocomplete,Security,Medium,User is on login page,"1. Navigate to login page
+2. Inspect password field
+3. Check autocomplete attribute",,Password field should have autocomplete='off' or 'new-password',,
+TC029,Form Submission via Enter Key,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Enter User ID
+3. Enter password
+4. Press Enter key","User ID: test@janitri.com
+Password: Test@123",Form should submit when Enter key is pressed,,
+TC030,Form Submission via Tab Navigation,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Use Tab key to navigate through fields
+3. Verify tab order",,Tab navigation should work correctly through all fields,,
+TC031,Clear Fields Functionality,Functional,Low,User is on login page,"1. Navigate to login page
+2. Enter data in both fields
+3. Clear fields manually",,Fields should be cleared properly,,
+TC032,Page Refresh After Error,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Enter invalid credentials
+3. Get error message
+4. Refresh page",,Page should refresh and error should be cleared,,
+TC033,Back Button After Login Attempt,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Enter credentials and submit
+3. Use browser back button",,Back button should work appropriately,,
+TC034,Multiple Login Attempts,Functional,High,User is on login page,"1. Navigate to login page
+2. Attempt login multiple times with wrong credentials",,System should handle multiple failed attempts appropriately,,
+TC035,Session Timeout,Functional,Medium,User is logged in,"1. Login successfully
+2. Leave page idle for extended period
+3. Try to perform action",,Session should timeout and user should be redirected to login,,
+TC036,Remember Me Functionality,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Check for Remember Me checkbox
+3. Login with Remember Me checked",,Remember Me functionality should work if implemented,,
+TC037,Forgot Password Link,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Look for Forgot Password link
+3. Click on Forgot Password link",,Forgot Password link should be present and functional,,
+TC038,Sign Up Link,Functional,Medium,User is on login page,"1. Navigate to login page
+2. Look for Sign Up link
+3. Click on Sign Up link",,Sign Up link should be present and functional,,
+TC039,Page Load Performance,Performance,Medium,User has internet connection,"1. Open browser
+2. Navigate to login page
+3. Measure page load time",,Page should load within acceptable time (under 5 seconds),,
+TC040,Responsive Design - Desktop,UI,Medium,User is on desktop,"1. Open login page on desktop browser
+2. Verify layout and elements",,Page should display properly on desktop screen,,
+TC041,Responsive Design - Tablet,UI,Medium,User is on tablet,"1. Open login page on tablet browser
+2. Verify layout and elements",,Page should display properly on tablet screen,,
+TC042,Responsive Design - Mobile,UI,Medium,User is on mobile,"1. Open login page on mobile browser
+2. Verify layout and elements",,Page should display properly on mobile screen,,
+TC043,Accessibility - Screen Reader,Accessibility,Medium,User uses screen reader,"1. Navigate to login page
+2. Use screen reader to navigate
+3. Verify all elements are accessible",,All elements should be accessible via screen reader,,
+TC044,Accessibility - Keyboard Navigation,Accessibility,Medium,User uses keyboard only,"1. Navigate to login page
+2. Use only keyboard to navigate
+3. Verify all functionality is accessible",,All functionality should be accessible via keyboard,,
+TC045,Accessibility - Color Contrast,Accessibility,Low,User has visual impairment,"1. Navigate to login page
+2. Check color contrast of text and background",,Text should have sufficient contrast ratio,,
+TC046,Cross Browser - Chrome,Compatibility,High,Chrome browser installed,"1. Open Chrome browser
+2. Navigate to login page
+3. Test all functionality",,All functionality should work correctly in Chrome,,
+TC047,Cross Browser - Firefox,Compatibility,High,Firefox browser installed,"1. Open Firefox browser
+2. Navigate to login page
+3. Test all functionality",,All functionality should work correctly in Firefox,,
+TC048,Cross Browser - Safari,Compatibility,Medium,Safari browser installed,"1. Open Safari browser
+2. Navigate to login page
+3. Test all functionality",,All functionality should work correctly in Safari,,
+TC049,Cross Browser - Edge,Compatibility,Medium,Edge browser installed,"1. Open Edge browser
+2. Navigate to login page
+3. Test all functionality",,All functionality should work correctly in Edge,,
+TC050,Network Connectivity - Slow Connection,Performance,Medium,Slow internet connection,"1. Simulate slow network connection
+2. Navigate to login page
+3. Test functionality",,Page should load and function properly on slow connection,, 
